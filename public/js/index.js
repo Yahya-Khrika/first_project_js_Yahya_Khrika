@@ -39,7 +39,49 @@ addTransaction(action, amount) {
         });
     }
 
+    repayLoan() {
+        if (this.loanrem > 0) {
+            let payment = this.loanpay;
 
+            if (payment > this.loanrem) {
+                payment = this.loanrem;
+            }
+
+            if (payment > this.balance) {
+                payment = this.balance;
+            }
+
+            if (payment > 0) {
+                this.balance =this.balance - payment;
+                this.loanrem =this.loanrem - payment;
+
+                this.addTransaction("Loan repaymente :" , payment);
+            }
+        }
+    }
+
+    receiveInvestProfit() {
+        for (let i = 0; i < this.investment.length; i++) {
+            
+            let investment = this.investment[i];
+    //         let investment = {
+    //     amount: amountt,
+    //     remaining: (amountt * 1.20)
+    // };
+            if (investment.remaining > 0) {
+                let rww = investment.amount * 0.20;
+
+                if (rww > investment.remaining) {
+                    rww = investment.remaining;
+                }
+
+                this.balance =this.balance + rww;
+                investment.remaining -= rww;
+
+                this.addTransaction("Investment return", rww);
+            }
+        }
+    }
 }
 
 
