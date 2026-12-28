@@ -184,3 +184,113 @@ const isValidPassword = (pswrd) => {
         checkSpaces() ;
 };
 
+
+// signuuuuup
+
+const signUp = () => {
+
+    //* smiya
+
+    let name = prompt("Enter your full name here :");
+
+    if (name === null || name.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (!isValidName(name)) {
+        alert("Invalid name example: Yahya Khrika");
+        return;
+    }
+
+
+    //* Emil
+
+    let email = prompt("Enter your email :");
+
+    if (email === null || email.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (!isValidEmail(email)) {
+        alert("Invalid email");
+        return;
+    }
+    
+
+    email = email.toLowerCase();
+    let exist = users.some(e => e.email === email)
+if (exist === true) {
+        alert("This email already exists");
+        return;
+    }
+
+
+    //* agee
+
+    let age = prompt("Enter your age :");
+
+    if (age === null || age.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (!isValidAge(age)) {
+        alert("Invalid age");
+        return;
+    }
+
+
+    //* pswww
+
+    let password = prompt("Create your password:");
+
+    if (password === null || password.trim().toLowerCase() === "exit") {
+        return;
+    }
+    if (!isValidPassword(password)) {
+        alert(
+            "Password khas ykon fih :\n" +
+            "- At least 8 characters\n" +
+            "- just one digit\n" +
+            "- at least one uppercase letter\n" +
+            "- At least one special character like @&é_...\n" +
+            "- No spaces"
+        );
+        return;
+    }
+
+
+    //* psw cnf
+
+    let confirmPassword = prompt("Confirm your passwoord:");
+
+    if (confirmPassword === null || confirmPassword.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (confirmPassword !== password) {
+        alert("paswords machi b7al b7al");
+        return;
+    }
+
+
+    // startblnce
+
+    let balancestart = prompt("Choose your start balance :");
+
+    if (balancestart === null || balancestart.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (balancestart.trim() === "") {
+        alert("This choice is required");
+        return;
+    }
+
+    let balance = Number(balancestart);
+
+    if (isNaN(balance) || balance <= 0) {
+        alert("Enter a valid positife number");
+        return;
+    }
+
+}
