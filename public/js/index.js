@@ -362,4 +362,51 @@ const login = () => {
 };
 
 
+const changepassword = () => {
+
+    let email = prompt("Enter your account email:");
+
+    if (email === null || email.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    email = email.toLowerCase();
+
+    let user = users.find(e => e.email === email);
+
+    if (user === undefined) {
+        alert("Account not found");
+        return;
+    }
+
+
+    let newpassword = prompt("Enter your new password : ");
+
+    if (newpassword === null || newpassword.trim().toLowerCase() === "exit") {
+        return;
+    }
+if (!isValidPassword(newpassword)) {
+        alert("Invalid password");
+        return;
+    }
+
+
+    let confirmpassword = prompt("Confirm your new password:");
+
+    if (confirmpassword === null || confirmpassword.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (confirmpassword !== newpassword) {
+        alert("paswords machi b7al b7al");
+        return;
+    }
+
+
+    user.password = newpassword;
+
+    user.addTransaction("Password changed", 0);
+
+    alert("Password changed binjaaaaaa7");
+};
 
