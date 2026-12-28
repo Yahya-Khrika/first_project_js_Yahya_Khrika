@@ -583,3 +583,42 @@ const invest = (user) => {
 };
 
 
+
+// historyyy showinnn
+
+
+
+const showHistory = (user) => {
+    if (user.history.length === 0) {
+        alert("No transactions");
+        return;
+    }
+
+    let history = user.history.map(e => e.action + " : " + e.amount)
+
+    let xx = history.join("\n")
+      
+
+    alert(xx);
+};
+
+
+// show stat
+
+
+const showStats = (user) => {
+    let deposits = user.history.filter(e => e.action === "Deposit");
+    let totalDeposits = deposits.reduce((total, e) => total + e.amount, 0);
+
+    let withdraaa = user.history.filter(e => e.action === "Withdraw");
+    let totalwithdraaa = withdraaa.reduce((total, e) => total + e.amount, 0);
+
+    alert(
+        "Balance: " + user.balance +
+        "\nTotal deposits: " + totalDeposits +
+        "\nTotal withdrawa: " + totalwithdraaa +
+        "\nRemaining loan: " + user.loanrem
+    );
+};
+
+
