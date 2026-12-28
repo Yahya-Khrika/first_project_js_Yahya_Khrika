@@ -477,3 +477,70 @@ const deposit = (user) => {
     );
 };
 
+
+//*  khod loan kridi
+
+// const takeLoan = (user) => {
+
+//     if (user.loanrem > 0) {
+//         alert("You already have an loan mamkhlsch");
+
+
+
+//     let maxLoan = user.balance * 0.20;
+
+//     if (amountt > maxLoan) {
+//         alert("Maximum loan is: " + maxLoan);
+//   
+
+const takeLoan = (user) => {
+
+    if (user.loanrem > 0) {
+        alert("You already have a loan");
+        return;
+    }
+
+    if (user.balance <= 0) {
+        alert("You need a positive balance");
+        return;
+    }
+
+    let amountt = prompt("Enter loan amount:");
+
+    if (amountt === null || amountt.trim() === "") {
+        alert("Invalid amount");
+        return;
+    }
+
+    amountt = Number(amountt);
+
+    if (isNaN(amountt) || amountt <= 0) {
+        alert("Invalid amount");
+        return;
+    }
+
+    let maxLoan = user.balance * 0.20;
+
+    // TEST
+    console.log("User balance:", user.balance);
+    console.log("Loan amount:", amountt);
+    console.log("Maximum loan:", maxLoan);
+    console.log("Condition:", amountt > maxLoan);
+
+    if (amountt > maxLoan) {
+        alert("Maximum loan is: " + maxLoan);
+        return;
+    }
+
+    let received = amountt * 1.20;
+
+    user.balance = user.balance + received;
+
+    user.loanrem = amountt;
+
+    user.loanpay = amountt * 0.10;
+
+    user.addTransaction("Loan received", received);
+
+    alert("You received: " + received);
+};
