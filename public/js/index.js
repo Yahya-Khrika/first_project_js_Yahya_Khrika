@@ -668,3 +668,28 @@ const bankchoice = (user) => {
 
 
 
+
+let choice = true
+
+while (true) {
+    let choice = prompt("1- Sign up   2- Login   3- Change password   4- Exit");
+
+    if (choice === null || choice === "4") {
+        alert("byeeeeeeeeeeeeeeeeee");
+        break;
+    }
+
+    switch (choice) {
+        case "1":
+            signUp();
+            break;
+        case "2":
+            login();
+            break;
+        case "3":
+            changepassword();
+            break;
+        default:
+            alert("Invalid choice");
+    }
+}
