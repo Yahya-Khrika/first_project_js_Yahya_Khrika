@@ -410,3 +410,36 @@ if (!isValidPassword(newpassword)) {
     alert("Password changed binjaaaaaa7");
 };
 
+
+const withdraw = (user) => {
+
+    let amountt = prompt("How much do you want to withdraw?");
+
+    if (amountt === null || amountt.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (amountt.trim() === "") {
+        alert("This choice is required");
+        return;
+    }
+
+    let amount = Number(amountt);
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Enter  valid positive number");
+        return;
+    }
+
+    if (amount > user.balance) {
+        alert(" ur balance makafich");
+        return;
+    }
+
+    user.withdraw(amount);
+
+    alert(
+        "Withdraw binaja7 \n" +
+        "New balance: " + user.balance + " DH"
+    );
+};
