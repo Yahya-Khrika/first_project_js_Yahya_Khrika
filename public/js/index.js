@@ -293,4 +293,73 @@ if (exist === true) {
         return;
     }
 
-}
+
+
+    //* login 
+
+    // use cont
+
+   
+// let users = [];
+
+
+    // let user = new User(nextuser, name, email, age, password, balance)
+    let user = new User(nextuser, name, email, Number(age), password, balance)
+
+    users.push(user);
+
+    nextuser++;
+
+    user.addTransaction("Account created", balance);
+
+    alert("Account created binaja7 ");
+};
+
+const login = () => {
+
+    let email = prompt("Enter your email:");
+
+    if (email === null || email.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    email = email.toLowerCase();
+
+    let user = users.find(e => e.email === email);
+
+    if (user === undefined) {
+        alert("Email not found");
+        return;
+    }
+
+    let password = prompt("Enter your password:");
+
+    if (password === null || password.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (password !== user.password) {
+        alert("Incorrect password");
+        return;
+    }
+
+    // Actib Loan pay
+
+    user.repayLoan();
+
+
+    // Activ inv rj3
+
+    user.receiveInvestProfit();
+
+
+    alert(
+        "Welcome " + user.name + " \n " +
+        "Your balance: " + user.balance + " DH "
+    );
+
+    bankchoice(user)
+};
+
+
+
