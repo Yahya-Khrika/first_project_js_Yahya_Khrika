@@ -443,3 +443,37 @@ const withdraw = (user) => {
         "New balance: " + user.balance + " DH"
     );
 };
+
+const deposit = (user) => {
+
+    let amountt = prompt("How much do u want to deposit???");
+
+    if (amountt === null || amountt.trim().toLowerCase() === "exit") {
+        return;
+    }
+
+    if (amountt.trim() === "") {
+        alert("This choice is required");
+        return;
+    }
+
+    let amount = Number(amountt);
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Enter  valid positive number");
+        return;
+    }
+
+    if (amount > 1000) {
+        alert("You cant deposit more than 1000 DH");
+        return;
+    }
+
+    user.deposit(amount);
+
+    alert(
+        "Deposit binaja7\n" +
+        "New balance: " + user.balance + " DH"
+    );
+};
+
