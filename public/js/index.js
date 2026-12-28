@@ -544,3 +544,42 @@ const takeLoan = (user) => {
 
     alert("You received: " + received);
 };
+
+//* bach invest
+
+const invest = (user) => {
+
+    let amountt = prompt("Enter investment amount:");
+
+    if (amountt === null || amountt.trim() === "") {
+        alert("Invalid amount");
+        return;
+    }
+
+    amountt = Number(amountt);
+
+    if (isNaN(amountt) || amountt <= 0) {
+        alert("Invalid amount");
+        return;
+    }
+
+    if (amountt > user.balance) {
+        alert("ur balance makafich");
+        return;
+    }
+
+
+    user.balance = user.balance - amountt;
+
+    let investment = {
+        amount: amountt,
+        remaining: (amountt * 1.20)
+    };
+
+    user.investment.push(investment);
+    user.addTransaction("Investment", amountt);
+
+    alert("Investment binaja7");
+};
+
+
