@@ -1,23 +1,18 @@
 class User {
-    constructor(id, name, email, age, pasword, balance) {
+    constructor(id, name, email, age, password, balance) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.age = age;
-        this.pasword = pasword;
+        this.password = password;
         this.balance = balance;
         this.history =[]
+        this.loanpay = 0
+        this.loanrem = 0
+        this.investment = []
     }
     
-    toshow() {
-        if (this.balance > 0) {
-            return this.name + " - " +
-                this.email + " - " + this.balance + " DH - Active";
-        } else {
-            return this.name + " - " +
-                this.email + " - " + this.balance + " DH - Empty balance";
-        }
-    }
+    
 
     deposit(amount) {
         this.balance = this.balance + amount;
@@ -35,4 +30,16 @@ class User {
             amount: amount,
         });
     }
+
+    
+addTransaction(action, amount) {
+        this.history.push({
+            action: action,
+            amount: amount,
+        });
+    }
+
+
 }
+
+
