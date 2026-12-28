@@ -622,3 +622,49 @@ const showStats = (user) => {
 };
 
 
+
+// bnk atmmmmmmmmmmm
+
+const bankchoice = (user) => {
+    let choice = true;
+
+    while (choice == true) {
+        let userChoice = prompt("1- Withdraw   2- Deposit   3- Take Loan   4- investi   5- History   6- Statistique   7- Logout   0- exit");
+
+        if (userChoice === null || userChoice === "7") {
+            alert("Loged out");
+            break;
+        }
+
+        switch (userChoice) {
+            case "1":
+                withdraw(user);
+                break;
+            case "2":
+                deposit(user);
+                break;
+            case "3":
+                takeLoan(user);
+                break;
+            case "4":
+                invest(user);
+                break;
+            case "5":
+                showHistory(user);
+                break;
+            case "6":
+                showStats(user);
+                break;
+            case "0":
+                choice = false;
+                alert("thalaaaaaa");
+                break;
+            default:
+                alert("Invalid choice");
+        }
+    }
+};
+
+
+
+
